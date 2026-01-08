@@ -20,9 +20,7 @@ const validationSchema = Yup.object().shape({
     .required("Title is required")
     .min(3, "Title must be at least 3 characters long")
     .max(50, "Title must be at most 50 characters long"),
-  content: Yup.string()
-    .min(3, "Content must be at least 3 characters long")
-    .max(500, "Content must be at most 500 characters long"),
+  content: Yup.string().max(500, "Content must be at most 500 characters long"),
   tag: Yup.string()
     .required("Tag is required")
     .oneOf(["Todo", "Work", "Personal", "Meeting", "Shopping"]),
@@ -82,7 +80,7 @@ export default function NoteForm({ onClose }: FormProps) {
         </div>
 
         <div className={css.actions}>
-          <button type="button" className={css.cancelButton}>
+          <button type="button" className={css.cancelButton} onClick={onClose}>
             Cancel
           </button>
           <button type="submit" className={css.submitButton} disabled={false}>

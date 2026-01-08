@@ -16,7 +16,7 @@ export default function NoteDetailsClient() {
   } = useQuery({
     queryKey: ["notes", id],
     queryFn: () => fetchNoteById(id),
-    enabled: !!id,
+    refetchOnMount: false,
   });
 
   if (isLoading) {
